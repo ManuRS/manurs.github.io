@@ -92,17 +92,6 @@ Tras la carrera y el doctorado, siempre entre líneas de código, fueron dos añ
     </div>
   </div>
   <div class="audio-item">
-    <b>Cierre / Pieza de color</b>
-    <div class="tarjeta-audio pista">
-      <button class="pista-play" aria-label="Reproducir"></button>
-      <div class="pista-barra"><span></span></div>
-      <audio preload="none" src="{{ '/audio/h14palabras.mp3' | relative_url }}"></audio>
-    </div>
-  </div>
-</div>
-
-<!--  <div class="audio-grid sonidos">
-  <div class="audio-item">
     <b>Netanyahu en la ONU</b>
     <div class="tarjeta-audio pista">
       <button class="pista-play" aria-label="Reproducir"></button>
@@ -110,16 +99,16 @@ Tras la carrera y el doctorado, siempre entre líneas de código, fueron dos añ
       <audio preload="none" src="{{ '/audio/matinalisrael.mp3' | relative_url }}"></audio>
     </div>
   </div>
-  <b>Entrevista parafraseada</b>
+  <!--<b>Entrevista parafraseada</b>
     <div class="tarjeta-audio pista">
       <button class="pista-play" aria-label="Reproducir"></button>
       <div class="pista-barra"><span></span></div>
       <audio preload="none" src="{{ '/audio/h14flotilla.mp3' | relative_url }}"></audio>
     </div>
-  </div>
-</div> -->
+  </div>-->
+</div>
 
-<h2 style="margin-top: 4rem; text-align: center;">Conexiones y reportajes</h2>
+<h2 style="margin-top: 4rem; text-align: center;">Conexiones y más</h2>
 
 <div class="audio-grid sonidos">
   <div class="audio-item">
@@ -142,7 +131,8 @@ Tras la carrera y el doctorado, siempre entre líneas de código, fueron dos añ
 
 <div class="audio-grid sonidos">
   <div class="audio-item">
-    <b><a href="https://cadenaser.com/nacional/2024/12/29/la-teleasistencia-no-solo-salva-vidas-una-herramienta-contra-la-soledad-no-deseada-cadena-ser/" target="_blank">La teleasistencia no solo salva vidas</a></b>
+    <!--<b><a href="https://cadenaser.com/nacional/2024/12/29/la-teleasistencia-no-solo-salva-vidas-una-herramienta-contra-la-soledad-no-deseada-cadena-ser/" target="_blank">La teleasistencia no solo salva vidas</a></b>-->
+    <b>La teleasistencia no solo salva vidas</b>
     <div class="tarjeta-audio pista">
       <button class="pista-play" aria-label="Reproducir"></button>
       <div class="pista-barra"><span></span></div>
@@ -150,13 +140,21 @@ Tras la carrera y el doctorado, siempre entre líneas de código, fueron dos añ
     </div>
   </div>
   <div class="audio-item">
+    <b>Cierre / Pieza de color</b>
+    <div class="tarjeta-audio pista">
+      <button class="pista-play" aria-label="Reproducir"></button>
+      <div class="pista-barra"><span></span></div>
+      <audio preload="none" src="{{ '/audio/h14palabras.mp3' | relative_url }}"></audio>
+    </div>
+  </div>
+  <!--<div class="audio-item">
     <b><a href="https://cadenaser.com/nacional/2025/01/11/pedro-sanchez-esta-en-funciones-y-busca-formar-un-nuevo-gobierno-de-coalicion-por-que-los-asistentes-de-voz-cometen-errores-cadena-ser/" target="_blank">Errores en Gemini, el asistente de Google</a></b>
     <div class="tarjeta-audio pista">
       <button class="pista-play" aria-label="Reproducir"></button>
       <div class="pista-barra"><span></span></div>
       <audio preload="none" src="{{ '/audio/h14asistentes.mp3' | relative_url }}"></audio>
     </div>
-  </div>
+  </div>-->
 </div>
 
 <script>
