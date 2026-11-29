@@ -69,18 +69,18 @@ video.video-audio::-webkit-media-controls-time-remaining-display {
 /* Página de proyectos */
 :root {
   --card-bg: #ffffff;
-  --card-shadow: 0 2px 10px rgba(25, 28, 48, 0.14);
+  --card-shadow: 0 1px 2px rgba(25, 28, 48, 0.06), 0 2px 6px rgba(25, 28, 48, 0.08);
   --pista-fondo: rgba(25, 28, 48, 0.12);
   --pista-base: #ffffff;
-  --pista-sombra: 0 1px 6px rgba(25, 28, 48, 0.09);
+  --pista-sombra: 0 1px 2px rgba(25, 28, 48, 0.05), 0 2px 6px rgba(25, 28, 48, 0.07);
 }
 
 [data-theme="dark"] {
-  --card-bg: #1a1d2b;
-  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --card-bg: #151826;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.12);
   --pista-fondo: rgba(255, 255, 255, 0.14);
-  --pista-base: #1a1d2b;
-  --pista-sombra: 0 1px 8px rgba(0, 0, 0, 0.1);
+  --pista-base: #151826;
+  --pista-sombra: 0 1px 6px rgba(0, 0, 0, 0.15);
 }
 
 .proyectos {
@@ -294,4 +294,8 @@ video.video-audio::-webkit-media-controls-time-remaining-display {
   width: 0;
   border-radius: 2px;
   background: var(--btn-menu-color);
+}
+/* Banner: sombra mínima solo en modo oscuro, menor que la de las tarjetas */
+[data-theme="dark"] header picture img {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
