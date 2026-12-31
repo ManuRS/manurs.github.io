@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recomendaciones de herramientas de código abierto para PDF, documentos y audio.">
+  <meta name="theme-color" content="#0d1117">
+
+  <title>Recomendaciones</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-background: #0d1117;
+      --page-text: #e6edf3;
+      --heading-color: #f0f6fc;
+      --muted-color: #b7c2ce;
+      --border-color: #303d4b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--page-background);
+      color: var(--page-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      max-width: 1080px;
+      margin: 42px auto 60px;
+      padding: 0 22px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 18px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: var(--heading-color);
+      font-size: 1.7rem;
+      font-weight: 650;
+      margin: 0;
+    }
+
+    /* Categorías */
+
+    section {
+      --card-bg: #193653;
+      --card-title: #9bcfff;
+      --tag-color: #b8ddff;
+      --tag-bg: #285276;
+      --app-accent: #78baff;
+    }
+
+    .category {
+      color: var(--card-title);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 34px 0 16px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Colores por categoría */
+
+    .pdf-section {
+      --card-bg: #193653;
+      --card-title: #9bcfff;
+      --tag-color: #c2e2ff;
+      --tag-bg: #285276;
+      --app-accent: #78baff;
+    }
+
+    .viewer-section {
+      --card-bg: #34264b;
+      --card-title: #d5b5ff;
+      --tag-color: #e1ccff;
+      --tag-bg: #50396f;
+      --app-accent: #c69aff;
+    }
+
+    .conversion-section {
+      --card-bg: #19413e;
+      --card-title: #8fe0c9;
+      --tag-color: #b1efdc;
+      --tag-bg: #285e54;
+      --app-accent: #76d9bd;
+    }
+
+    .audio-section {
+      --card-bg: #49331f;
+      --card-title: #f3c58b;
+      --tag-color: #f8d9ad;
+      --tag-bg: #684a2d;
+      --app-accent: #e9b46d;
+    }
+
+    .projects-section {
+      --card-bg: #432b3b;
+      --card-title: #f0b4d0;
+      --tag-color: #f6cce0;
+      --tag-bg: #633d55;
+      --app-accent: #e9a5c7;
+    }
+
+    /* Cuadrícula y tarjetas */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      min-width: 0;
+      width: 100%;
+      height: 220px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      gap: 0;
+
+      background:
+        linear-gradient(
+          145deg,
+          color-mix(in srgb, var(--card-bg) 100%, transparent),
+          color-mix(in srgb, var(--card-bg) 72%, #111923)
+        );
+
+      border: 0;
+      border-radius: 12px;
+      color: inherit;
+
+      transition:
+        transform 0.18s ease,
+        filter 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.12);
+      box-shadow: 0 7px 22px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-main {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-main:focus-visible,
+    .source-link:focus-visible {
+      outline: 2px solid var(--app-accent);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      color: var(--card-title);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .desc {
+      color: #d2dbe6;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Etiquetas y enlaces */
+
+    .meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      padding-top: 12px;
+      margin-top: auto;
+
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .meta-type {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-type span {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      font-family: inherit;
+      font-size: 0.67rem;
+      font-weight: 750;
+      letter-spacing: 0.035em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .source-link {
+      color: #c3d0de;
+      font-size: 0.76rem;
+      font-weight: 550;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .source-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Aviso final */
+
+    .disclaimer {
+      margin-top: 42px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: #171e28;
+      color: #aeb9c6;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .disclaimer h2 {
+      margin: 0 0 8px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .disclaimer p {
+      margin: 0;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        margin-top: 28px;
+        padding: 0 15px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Recomendaciones</h1>
+  </header>
+
+  <main>
+
+    <!-- HERRAMIENTAS PDF -->
+
+    <section class="pdf-section" aria-labelledby="pdf-heading">
+      <h2 class="category" id="pdf-heading">Herramientas PDF</h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <a class="card-main"
+             href="https://mantispdf.bradfo.me/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">MantisPDF</div>
+            </div>
+            <p class="desc">
+              Suite de herramientas PDF con funciones de edición,
+              unión, división, compresión, firma, OCR y comparación.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/BryanBradfo/mantispdf"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://pyxl-dev.github.io/localpdf/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">LocalPDF</div>
+            </div>
+            <p class="desc">
+              Herramientas para unir, dividir, reorganizar, rotar,
+              eliminar páginas, editar metadatos y convertir imágenes a PDF.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/pyxl-dev/localpdf"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://pdftools.pablofelip.online/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">PDF Tools SPA</div>
+            </div>
+            <p class="desc">
+              Suite PDF con editor visual, organización de páginas,
+              conversión a imágenes, compresión y gestión de metadatos.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+              <span>PWA</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/pfelipm/pdf-tools-spa"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- VISUALIZADORES Y EDITORES -->
+
+    <section class="viewer-section" aria-labelledby="viewer-heading">
+      <h2 class="category" id="viewer-heading">
+        Visualizadores y editores PDF
+      </h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <a class="card-main"
+             href="https://greatoss.github.io/pdf-fable/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">Leafline</div>
+            </div>
+            <p class="desc">
+              Visor y editor PDF con anotaciones, formularios,
+              organización de páginas y herramientas de lectura.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/GreatOSS/pdf-fable"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://editarpdf.socpunk.workers.dev/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">socPDF free</div>
+            </div>
+            <p class="desc">
+              Editor PDF con modificación de texto, firmas, formularios,
+              OCR, unión y división de documentos.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+            </div>
+            <a class="source-link"
+               href="https://socpdf.ct.ws/"
+               target="_blank"
+               rel="noopener noreferrer">Proyecto y descarga ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://aoe-234.github.io/cove/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">Cove</div>
+            </div>
+            <p class="desc">
+              Visor de documentos para macOS con pestañas,
+              vista dividida y compatibilidad con PDF, Markdown e imágenes.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>APP</span>
+              <span>macOS</span>
+              <span>WINDOWS Beta</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/aoe-234/cove"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://prev.run/es/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">Prev</div>
+            </div>
+            <p class="desc">
+              Visor de PDF, imágenes y Markdown con búsqueda,
+              anotaciones, formularios, firmas y herramientas de censura.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>APP</span>
+              <span>WINDOWS</span>
+              <span>macOS</span>
+              <span>LINUX</span>
+            </div>
+            <a class="source-link"
+               href="https://prev.run/es/"
+               target="_blank"
+               rel="noopener noreferrer">Web y descargas ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- CONVERSIÓN Y EXTRACCIÓN -->
+
+    <section class="conversion-section" aria-labelledby="conversion-heading">
+      <h2 class="category" id="conversion-heading">
+        Conversión y extracción de documentos
+      </h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <a class="card-main"
+             href="https://namtroi.github.io/pdf-to-markdown/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">React PDF to Markdown</div>
+            </div>
+            <p class="desc">
+              Conversión de documentos PDF a Markdown mediante
+              una interfaz web.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/namtroi/pdf-to-markdown"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://kjellkod.github.io/doc2md/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">doc2md</div>
+            </div>
+            <p class="desc">
+              Convierte PDF, Word, Excel, PowerPoint, CSV, HTML
+              y otros formatos a Markdown.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/KjellKod/doc2md"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://stephenturner.github.io/pdfdown/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">pdfdown</div>
+            </div>
+            <p class="desc">
+              Conversión de PDF a Markdown con editor,
+              vista previa y descarga del resultado.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/stephenturner/pdfdown"
+               target="_blank"
+               rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- AUDIO -->
+
+    <section class="audio-section" aria-labelledby="audio-heading">
+      <h2 class="category" id="audio-heading">
+        Audio y transcripción
+      </h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <a class="card-main"
+             href="https://github.com/ignaciochiappero/cronista"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">Cronista</div>
+            </div>
+            <p class="desc">
+              Aplicación para grabar y transcribir reuniones, audio y vídeo,
+              con identificación de interlocutores y exportación
+              de transcripciones.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>APP</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/ignaciochiappero/cronista"
+               target="_blank"
+               rel="noopener noreferrer">Código y descargas ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-main"
+             href="https://dkaraush.github.io/tinyasr/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">TinyASR</div>
+            </div>
+            <p class="desc">
+              Modelo ligero de reconocimiento automático del habla
+              que permite transcribir audio directamente en el navegador.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+              <span>WebAssembly</span>
+            </div>
+            <a class="source-link"
+               href="https://github.com/dkaraush/tinyasr"
+               target="_blank"
+               rel="noopener noreferrer">Código y modelos ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ARTCRAFT -->
+
+    <section class="projects-section" aria-labelledby="projects-heading">
+      <h2 class="category" id="projects-heading">Otros proyectos</h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <a class="card-main"
+             href="https://manurs.github.io/artcraft/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="card-head">
+              <div class="title">Suite ArtCraft</div>
+            </div>
+            <p class="desc">
+              Listado de las últimas versiones web de las aplicaciones
+              incluidas en la suite ArtCraft, actualizado semanalmente.
+            </p>
+          </a>
+          <div class="meta">
+            <div class="meta-type">
+              <span>WEB</span>
+              <span>CATÁLOGO</span>
+            </div>
+            <a class="source-link"
+               href="https://manurs.github.io/artcraft/"
+               target="_blank"
+               rel="noopener noreferrer">Abrir Suite ArtCraft ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="disclaimer">
+    <h2>Nota sobre privacidad y uso</h2>
+    <p>
+      Las herramientas incluidas en esta lista son proyectos cuyo código
+      fuente es libre, abierto o está disponible públicamente. Sus
+      desarrolladores indican que los archivos se procesan localmente y
+      que no se envían a sus servidores. No obstante, esta información
+      no constituye una garantía independiente de privacidad o seguridad:
+      el comportamiento puede variar según la aplicación, su versión,
+      configuración y dependencias externas.
+      <br><br>
+      Esta página es una recopilación de recomendaciones que se ofrece
+      tal cual, con carácter meramente informativo y sin garantías de
+      funcionamiento, disponibilidad, exactitud o idoneidad. No se asume
+      responsabilidad por posibles pérdidas de información, incidencias,
+      vulnerabilidades o daños derivados del uso de estas herramientas.
+      Cada usuario es responsable de comprobar las condiciones de cada
+      aplicación, valorar su adecuación y mantener copias de seguridad
+      de sus archivos antes de utilizarlas.
+    </p>
+  </footer>
+
+</body>
+</html>
